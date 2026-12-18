@@ -1,0 +1,181 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'vaishnaviabdagire995@gmail.com' ||
+        (
+          exists(/databases/$(database)/documents/adminConfig/allowlist) &&
+          get(/databases/$(database)/documents/adminConfig/allowlist).data.emails is list &&
+          request.auth.token.email in get(/databases/$(database)/documents/adminConfig/allowlist).data.emails
+        )
+      );
+    }
+
+    function isValidAuditFields(data) {
+      return data.updatedAt == request.time &&
+        data.updatedBy is string &&
+        data.updatedBy.size() >= 1 &&
+        data.updatedBy.size() <= 128 &&
+        data.updatedBy == request.auth.uid;
+    }
+
+    function isValidAdminAllowlist(data) {
+      return data.keys().hasAll(['emails', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['emails', 'updatedAt', 'updatedBy']) &&
+        data.emails is list &&
+        data.emails.size() >= 1 &&
+        data.emails.size() <= 50 &&
+        data.emails[0] is string &&
+        data.emails[0].size() >= 3 &&
+        data.emails[0].size() <= 160 &&
+        isValidAuditFields(data);
+    }
+
+    function isValidRoom(data) {
+      return data.keys().hasAll(['id', 'roomNumber', 'name', 'floor', 'wing', 'category', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['id', 'roomNumber', 'name', 'floor', 'wing', 'category', 'department', 'areaSqm', 'description', 'timings', 'isAccessible', 'updatedAt', 'updatedBy']) &&
+        isValidId(data.id) &&
+        data.roomNumber is string && data.roomNumber.size() >= 1 && data.roomNumber.size() <= 32 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.floor is number && data.floor >= 0 && data.floor <= 6 &&
+        data.wing in ['A', 'B', 'Central'] &&
+        data.category in ['classroom', 'lab', 'office', 'library', 'amenity', 'hall', 'studio', 'utility'] &&
+        (!('department' in data) || (data.department is string && data.department.size() <= 100)) &&
+        (!('areaSqm' in data) || (data.areaSqm is number && data.areaSqm >= 0 && data.areaSqm <= 5000)) &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 500)) &&
+        (!('timings' in data) || (data.timings is string && data.timings.size() <= 80)) &&
+        (!('isAccessible' in data) || data.isAccessible is bool) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidCheckpoint(data) {
+      return data.keys().hasAll(['id', 'code', 'label', 'floor', 'wing', 'nodeId', 'active', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['id', 'code', 'label', 'floor', 'wing', 'nodeId', 'description', 'active', 'updatedAt', 'updatedBy']) &&
+        isValidId(data.id) &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 64 &&
+        data.label is string && data.label.size() >= 2 && data.label.size() <= 120 &&
+        data.floor is number && data.floor >= 0 && data.floor <= 6 &&
+        data.wing in ['A', 'B', 'Central', 'Outdoor'] &&
+        data.nodeId is string && data.nodeId.size() >= 1 && data.nodeId.size() <= 64 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 300)) &&
+        data.active is bool &&
+        isValidAuditFields(data);
+    }
+
+    function isValidLocation(data) {
+      return data.keys().hasAll(['id', 'name', 'code', 'category', 'floor', 'targetRoomId', 'featured', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['id', 'name', 'code', 'category', 'floor', 'description', 'targetRoomId', 'featured', 'updatedAt', 'updatedBy']) &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.code is string && data.code.size() >= 1 && data.code.size() <= 32 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+        data.floor is number && data.floor >= 0 && data.floor <= 6 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 400)) &&
+        data.targetRoomId is string && data.targetRoomId.size() >= 1 && data.targetRoomId.size() <= 64 &&
+        data.featured is bool &&
+        isValidAuditFields(data);
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll(['id', 'title', 'body', 'category', 'priority', 'showOnSignage', 'active', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['id', 'title', 'body', 'category', 'priority', 'locationLabel', 'targetRoomId', 'showOnSignage', 'isSample', 'active', 'eventDate', 'updatedAt', 'updatedBy']) &&
+        isValidId(data.id) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.body is string && data.body.size() >= 2 && data.body.size() <= 1000 &&
+        data.category in ['announcement', 'event', 'department', 'exam', 'emergency', 'info'] &&
+        data.priority in ['normal', 'high', 'urgent'] &&
+        (!('locationLabel' in data) || (data.locationLabel is string && data.locationLabel.size() <= 120)) &&
+        (!('targetRoomId' in data) || (data.targetRoomId is string && data.targetRoomId.size() <= 64)) &&
+        data.showOnSignage is bool &&
+        (!('isSample' in data) || data.isSample is bool) &&
+        data.active is bool &&
+        (!('eventDate' in data) || (data.eventDate is string && data.eventDate.size() <= 60)) &&
+        isValidAuditFields(data);
+    }
+
+    // Connection probe document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow write: if false;
+    }
+
+    // Admin email allowlist (restricted to verified admins only; never exposed to visitors)
+    match /adminConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'allowlist' && isAdmin();
+      allow list: if false;
+      allow create, update: if isValidId(configId) && configId == 'allowlist' && isAdmin() && isValidAdminAllowlist(incoming());
+      allow delete: if false;
+    }
+
+    // Public campus directory room overrides/additions
+    match /rooms/{roomId} {
+      allow get: if isValidId(roomId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(roomId) && isValidRoom(incoming()) && incoming().id == roomId;
+      allow update: if isAdmin() && isValidId(roomId) && isValidRoom(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['roomNumber', 'name', 'floor', 'wing', 'category', 'department', 'areaSqm', 'description', 'timings', 'isAccessible', 'updatedAt', 'updatedBy']);
+      allow delete: if isAdmin() && isValidId(roomId);
+    }
+
+    // Public QR checkpoints
+    match /checkpoints/{checkpointId} {
+      allow get: if isValidId(checkpointId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(checkpointId) && isValidCheckpoint(incoming()) && incoming().id == checkpointId;
+      allow update: if isAdmin() && isValidId(checkpointId) && isValidCheckpoint(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['code', 'label', 'floor', 'wing', 'nodeId', 'description', 'active', 'updatedAt', 'updatedBy']);
+      allow delete: if isAdmin() && isValidId(checkpointId);
+    }
+
+    // Public campus locations
+    match /locations/{locationId} {
+      allow get: if isValidId(locationId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(locationId) && isValidLocation(incoming()) && incoming().id == locationId;
+      allow update: if isAdmin() && isValidId(locationId) && isValidLocation(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'code', 'category', 'floor', 'description', 'targetRoomId', 'featured', 'updatedAt', 'updatedBy']);
+      allow delete: if isAdmin() && isValidId(locationId);
+    }
+
+    // Public campus announcements & digital signage feed
+    match /announcements/{announcementId} {
+      allow get: if isValidId(announcementId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(announcementId) && isValidAnnouncement(incoming()) && incoming().id == announcementId;
+      allow update: if isAdmin() && isValidId(announcementId) && isValidAnnouncement(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'category', 'priority', 'locationLabel', 'targetRoomId', 'showOnSignage', 'isSample', 'active', 'eventDate', 'updatedAt', 'updatedBy']);
+      allow delete: if isAdmin() && isValidId(announcementId);
+    }
+  }
+}

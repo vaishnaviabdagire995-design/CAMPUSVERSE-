@@ -1,0 +1,10 @@
+{
+  "name": "Remix CAMPUSVERSE — VPPCOE \u0026 VA Smart Campus",
+  "description": "Official indoor wayfinding, floor-wise architectural maps, QR checkpoint navigation, digital signage, and campus directory for Vasantdada Patil Pratishthan\u0027s College of Engineering \u0026 Visual Arts, Mumbai.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

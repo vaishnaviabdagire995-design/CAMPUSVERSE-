@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Experience — CAMPUSVERSE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-brand': '#0B1D46',
+        'on-navy-brand': '#FFFFFF',
+        'electric-blue': '#2563EB',
+        'on-electric-blue': '#FFFFFF',
+        'route-cyan': '#0284C7',
+        'on-route-cyan': '#131313',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0B1D46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE1FF',
+        'light-on-primary-container': '#061942',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#006591',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C9E6FF',
+        'light-on-tertiary-container': '#001E2F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E2E2EC',
+        'light-on-surface-variant': '#45464F',
+        'light-outline': '#75767F',
+        'light-outline-variant': '#C5C6D0',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B6C5F8',
+        'dark-primary': '#B6C5F8',
+        'dark-on-primary': '#1F2F58',
+        'dark-primary-container': '#0B1D46',
+        'dark-on-primary-container': '#DAE1FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#EEF0FF',
+        'dark-tertiary': '#89CEFF',
+        'dark-on-tertiary': '#00344D',
+        'dark-tertiary-container': '#002234',
+        'dark-on-tertiary-container': '#C9E6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#45464F',
+        'dark-on-surface-variant': '#C5C6D0',
+        'dark-outline': '#8F9099',
+        'dark-outline-variant': '#45464F',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4E5D89',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-full mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue rounded-DEFAULT">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#0B1D46"></rect>
+          <path d="M18 7L27 12.2V22.8L18 28L9 22.8V12.2L18 7Z" stroke="#2563EB" stroke-width="2"></path>
+          <path d="M18 11L23 23L18 20.5L13 23L18 11Z" fill="#FFFFFF"></path>
+          <circle cx="18" cy="11" r="2" fill="#38BDF8"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-navy-brand leading-none">CAMPUSVERSE</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant">VPPCOE &amp; VA • MUMBAI</span>
+        </div>
+      </a>
+
+      <nav aria-label="Workspace" class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../interactive-campus-map/InteractiveCampusMap.html" class="px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-navy-brand font-body text-label-lg transition-colors duration-state-change">Campus Map</a>
+        <a href="../smart-search/SmartSearch.html" class="px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-navy-brand font-body text-label-lg transition-colors duration-state-change">Smart Search</a>
+        <a href="../floor-wise-indoor-map/FloorWiseIndoorMap.html" class="px-gutter-md py-2 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-navy-brand font-body text-label-lg transition-colors duration-state-change">Indoor Floors</a>
+        <a href="NavigationExperience.html" aria-current="page" class="px-gutter-md py-2 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg">Navigation</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-navy-brand">
+          <span class="material-symbols-outlined text-label-lg text-electric-blue" aria-hidden="true">verified</span>
+          <span>Checkpoint-Verified Route</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Route & Turn-by-Turn Panel -->
+    <aside class="lg:col-span-5 xl:col-span-4 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Origin & Destination Search Card -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-navy-brand shrink-0" aria-hidden="true">trip_origin</span>
+          <div class="flex-1 min-w-0">
+            <label for="start-select" class="font-body text-label-sm text-light-on-surface-variant block">Current Location (Starting Point)</label>
+            <select id="start-select" class="w-full mt-0.5 rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-navy-brand py-1.5">
+              <option value="Main Gate Reception">Main Gate Reception (Ground Floor)</option>
+              <option value="QR Checkpoint #02">QR Checkpoint #02 — Central Courtyard</option>
+              <option value="East Gate">East Gate Entrance (Ground Floor)</option>
+              <option value="Central Library">Central Library (1st Floor)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="border-l-2 border-dashed border-electric-blue h-3 ml-3"></div>
+
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-electric-blue shrink-0" aria-hidden="true">location_on</span>
+          <div class="flex-1 min-w-0">
+            <label for="dest-select" class="font-body text-label-sm text-light-on-surface-variant block">Search or Choose Destination</label>
+            <select id="dest-select" class="w-full mt-0.5 rounded-DEFAULT border-light-outline-variant bg-light-surface-container-lowest font-headline text-title-md text-navy-brand py-1.5">
+              <option value="rm304" selected>AI &amp; Data Science Lab (Room 304 • 3rd Floor)</option>
+              <option value="lib101">Central Library (LIB-101 • 1st Floor)</option>
+              <option value="rm102">Admissions Office (RM 102 • Ground Floor)</option>
+              <option value="rm201">Seminar Hall A (RM 201 • 2nd Floor)</option>
+              <option value="fac02">Campus Canteen (FAC-02 • Ground Floor)</option>
+            </select>
+            <span id="dest-wing-subtitle" class="font-body text-body-sm text-light-on-surface-variant block mt-1">Third Floor • Engineering &amp; Labs Wing</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Route Summary Metrics + Prominent Start Navigation Button -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-light-surface-container-low rounded-md p-3">
+            <span class="font-body text-label-sm text-light-on-surface-variant block">Remaining</span>
+            <span id="metric-distance" class="font-mono text-mono-md text-navy-brand tabular-nums">185 m</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-3">
+            <span class="font-body text-label-sm text-light-on-surface-variant block">Est. Time</span>
+            <span id="metric-time" class="font-mono text-mono-md text-navy-brand tabular-nums">3 min</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-3">
+            <span class="font-body text-label-sm text-light-on-surface-variant block">Floors</span>
+            <span class="font-mono text-mono-md text-electric-blue tabular-nums">G → 3rd</span>
+          </div>
+        </div>
+
+        <button id="start-nav-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-DEFAULT bg-electric-blue text-on-electric-blue font-headline text-title-lg hover:bg-light-secondary transition-colors duration-state-change shadow-sm">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">navigation</span>
+          <span id="start-nav-label" data-design-text-token="label-lg">Start Navigation</span>
+        </button>
+      </section>
+
+      <!-- Active Next-Instruction Card -->
+      <section id="next-instruction-card" class="bg-navy-brand text-on-navy-brand rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span id="step-counter" class="font-mono text-mono-sm text-dark-tertiary">STEP 1 OF 6</span>
+          <span id="step-floor-pill" class="px-2.5 py-0.5 rounded-full bg-electric-blue text-on-electric-blue font-body text-label-sm">Ground Floor</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-md bg-electric-blue text-on-electric-blue flex items-center justify-center shrink-0">
+            <span id="step-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">straight</span>
+          </div>
+          <div>
+            <h2 id="step-title" class="font-headline text-headline-sm text-on-navy-brand">Continue straight</h2>
+            <p id="step-desc" class="font-body text-body-md text-light-primary-container">Walk 60 m across the Central Courtyard toward the Main Academic Block entrance.</p>
+          </div>
+        </div>
+
+        <!-- Floor Transition Callout (visible on floor transition step) -->
+        <div id="floor-transition-banner" hidden class="bg-warning-container text-on-warning-container rounded-DEFAULT p-3 flex items-center gap-3">
+          <span class="material-symbols-outlined" aria-hidden="true">elevator</span>
+          <span class="font-body text-label-md">Floor Transition: Ground Floor → Third Floor (via East Lift or Stairs)</span>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-light-primary-container/20">
+          <button type="button" id="prev-step-btn" class="inline-flex items-center gap-1 font-body text-label-md text-light-primary-container hover:text-on-navy-brand disabled:opacity-40" disabled>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Previous</span>
+          </button>
+          <button type="button" id="next-step-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-electric-blue text-on-electric-blue font-body text-label-md hover:bg-light-secondary">
+            <span>Next Instruction</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Destination Arrival Card (shown at final step) -->
+      <section id="arrival-card" hidden class="bg-success-container text-on-success-container border border-success rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">check_circle</span>
+          <div>
+            <h2 class="font-headline text-headline-sm">Destination Reached</h2>
+            <p class="font-body text-body-md">You have arrived at AI &amp; Data Science Lab (Room 304), Third Floor.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="../smart-search/SmartSearch.html" class="px-gutter-md py-2 rounded-DEFAULT bg-success text-on-success font-body text-label-md">Find Another Location</a>
+          <a href="../floor-wise-indoor-map/FloorWiseIndoorMap.html" class="px-gutter-md py-2 rounded-DEFAULT bg-light-surface-container-lowest text-navy-brand border border-light-outline-variant font-body text-label-md">Inspect 3rd Floor Map</a>
+        </div>
+      </section>
+
+      <!-- Full Step-by-Step Checklist -->
+      <section class="flex flex-col gap-2">
+        <h3 class="font-headline text-label-lg text-navy-brand">All Route Steps</h3>
+        <ol id="step-list" class="divide-y divide-light-surface-container border border-light-outline-variant rounded-md bg-light-surface-container-lowest">
+          <li data-step="0" class="step-row px-3 py-2.5 flex items-center justify-between bg-light-secondary-container/40 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">straight</span>
+              <span class="font-body text-body-md text-navy-brand">Continue straight across Courtyard</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">60 m</span>
+          </li>
+          <li data-step="1" class="step-row px-3 py-2.5 flex items-center justify-between cursor-pointer hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">turn_left</span>
+              <span class="font-body text-body-md text-light-on-surface">Turn left at Ground Foyer</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">45 m</span>
+          </li>
+          <li data-step="2" class="step-row px-3 py-2.5 flex items-center justify-between cursor-pointer hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">elevator</span>
+              <span class="font-body text-body-md text-light-on-surface">Take lift or stairs up to 3rd Floor</span>
+            </div>
+            <span class="font-mono text-mono-sm text-electric-blue">G → 3</span>
+          </li>
+          <li data-step="3" class="step-row px-3 py-2.5 flex items-center justify-between cursor-pointer hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">turn_right</span>
+              <span class="font-body text-body-md text-light-on-surface">Turn right along Corridor B</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">50 m</span>
+          </li>
+          <li data-step="4" class="step-row px-3 py-2.5 flex items-center justify-between cursor-pointer hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-on-surface-variant text-title-md" aria-hidden="true">flag</span>
+              <span class="font-body text-body-md text-light-on-surface">Destination ahead: Room 304</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">30 m</span>
+          </li>
+        </ol>
+      </section>
+    </aside>
+
+    <!-- Right Walking Route Map Canvas -->
+    <section class="lg:col-span-7 xl:col-span-8 bg-light-surface-container-low p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+          <span class="material-symbols-outlined text-electric-blue text-title-md" aria-hidden="true">route</span>
+          <span class="font-body text-label-md text-navy-brand">Blue Walking Route • Illustrative Graph Path</span>
+        </div>
+        <a href="../floor-wise-indoor-map/FloorWiseIndoorMap.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-navy-brand hover:border-electric-blue">
+          <span class="material-symbols-outlined text-title-md text-electric-blue" aria-hidden="true">layers</span>
+          <span>Open 3rd Floor Indoor View</span>
+        </a>
+      </div>
+
+      <div class="relative flex-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex items-center justify-center p-4 min-h-[480px]">
+        <!-- Top-Left Floor Context Switcher -->
+        <div class="absolute top-4 left-4 z-10 inline-flex items-center gap-1 p-1 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant shadow-sm" role="group" aria-label="Route floor view">
+          <button type="button" data-map-floor="all" aria-pressed="true" class="nav-floor-btn px-3 py-1 rounded-sm bg-navy-brand text-on-navy-brand font-body text-label-md">Full Route</button>
+          <button type="button" data-map-floor="ground" aria-pressed="false" class="nav-floor-btn px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-navy-brand font-body text-label-md">Ground</button>
+          <button type="button" data-map-floor="third" aria-pressed="false" class="nav-floor-btn px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-navy-brand font-body text-label-md">3rd Floor</button>
+        </div>
+
+        <!-- Bottom-Left Route Legend -->
+        <div class="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-4 px-3 py-2 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-sm text-light-on-surface-variant">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-navy-brand inline-block"></span>You</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-1 rounded-full bg-electric-blue inline-block"></span>Walking Route</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-electric-blue inline-block"></span>Destination</span>
+        </div>
+
+        <svg id="nav-route-svg" viewBox="0 0 800 500" class="w-full h-full max-h-[600px] transition-transform duration-state-change" style="transform-origin: center;" role="img" aria-label="Walking navigation route from Main Gate to Room 304">
+          <rect width="800" height="500" fill="#F7F9FB"></rect>
+          <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800 M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500" stroke="#ECEEF0" stroke-width="1"></path>
+
+          <!-- Courtyard & Buildings -->
+          <rect x="240" y="210" width="240" height="140" rx="16" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.5"></rect>
+          <text x="360" y="285" text-anchor="middle" fill="#14532D" font-family="Ubuntu, sans-serif" font-size="13" font-weight="500">Central Courtyard</text>
+
+          <rect x="90" y="60" width="230" height="100" rx="12" fill="#FFFFFF" stroke="#0B1D46" stroke-width="2"></rect>
+          <text x="205" y="114" text-anchor="middle" fill="#0B1D46" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Main Academic Block</text>
+
+          <rect x="390" y="55" width="320" height="105" rx="12" fill="#DAE1FF" stroke="#2563EB" stroke-width="3"></rect>
+          <text x="550" y="88" text-anchor="middle" fill="#061942" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">Engineering &amp; Labs Wing</text>
+          <text id="svg-dest-label" x="550" y="110" text-anchor="middle" fill="#00174B" font-family="Space Mono, monospace" font-size="12">Destination: Room 304 (3rd Floor)</text>
+
+          <!-- Outer Casing for Route Visibility -->
+          <path d="M360 440 V185 H440 V142 H630" fill="none" stroke="#DBE1FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+          <!-- Highlighted Blue Walking Route -->
+          <path d="M360 440 V185 H440 V142 H630" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+
+          <!-- Direction Arrows along route -->
+          <polygon points="360,340 352,356 368,356" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"></polygon>
+          <polygon points="360,245 352,261 368,261" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"></polygon>
+          <polygon points="440,152 432,168 448,168" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"></polygon>
+          <polygon points="560,142 544,134 544,150" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"></polygon>
+
+          <!-- QR Checkpoint Node -->
+          <rect x="351" y="376" width="18" height="18" rx="4" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"></rect>
+          <text x="382" y="389" fill="#006591" font-family="Space Mono, monospace" font-size="11" font-weight="700">QR-02</text>
+
+          <!-- Lift / Stairs Transition Node -->
+          <rect x="424" y="168" width="32" height="32" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"></rect>
+          <text x="440" y="189" text-anchor="middle" fill="#78350F" font-family="Space Mono, monospace" font-size="11" font-weight="700">G→3</text>
+
+          <!-- Active Position Marker (updates with step) -->
+          <g id="active-pos-marker" transform="translate(360, 440)">
+            <circle r="18" fill="#0B1D46" fill-opacity="0.16"></circle>
+            <circle r="10" fill="#0B1D46" stroke="#FFFFFF" stroke-width="3"></circle>
+            <rect x="-24" y="15" width="48" height="18" rx="9" fill="#0B1D46"></rect>
+            <text x="0" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono, monospace" font-size="9" font-weight="700">YOU</text>
+          </g>
+
+          <!-- Destination Marker -->
+          <circle cx="630" cy="142" r="15" fill="#2563EB" fill-opacity="0.2"></circle>
+          <circle cx="630" cy="142" r="10" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"></circle>
+          <circle cx="630" cy="142" r="3.5" fill="#FFFFFF"></circle>
+        </svg>
+
+        <!-- Bottom-Right Map Controls -->
+        <div class="absolute bottom-4 right-4 z-10 flex flex-col gap-2">
+          <button type="button" id="nav-zoom-in" aria-label="Zoom in route map" class="w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-navy-brand flex items-center justify-center shadow-sm hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+          </button>
+          <button type="button" id="nav-zoom-out" aria-label="Zoom out route map" class="w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-navy-brand flex items-center justify-center shadow-sm hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" id="nav-recenter" aria-label="Recenter route map" class="w-10 h-10 rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-electric-blue flex items-center justify-center shadow-sm hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant">
+        Note: Position updates as you advance through each instruction or scan a campus QR checkpoint. No live indoor GPS tracking is simulated.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var steps = [
+        { title: 'Continue straight', desc: 'Walk 60 m across the Central Courtyard toward the Main Academic Block entrance.', icon: 'straight', floor: 'Ground Floor', dist: '185 m', time: '3 min', transition: false, arrived: false, x: 360, y: 400 },
+        { title: 'Turn left at Ground Foyer', desc: 'Enter the foyer and turn left toward the East Lift & Stairwell.', icon: 'turn_left', floor: 'Ground Floor', dist: '125 m', time: '2 min', transition: false, arrived: false, x: 360, y: 210 },
+        { title: 'Take the lift or stairs up', desc: 'Go up from Ground Floor to Third Floor in the Engineering & Labs Wing.', icon: 'elevator', floor: 'G → 3rd Floor', dist: '80 m', time: '1 min', transition: true, arrived: false, x: 440, y: 184 },
+        { title: 'Turn right along Corridor B', desc: 'Exit the lift lobby and turn right down Corridor B for 50 m.', icon: 'turn_right', floor: 'Third Floor', dist: '50 m', time: '1 min', transition: false, arrived: false, x: 520, y: 140 },
+        { title: 'Destination ahead', desc: 'AI & Data Science Lab (Room 304) is 30 m ahead on your left.', icon: 'flag', floor: 'Third Floor', dist: '30 m', time: '< 1 min', transition: false, arrived: false, x: 600, y: 140 },
+        { title: 'You have arrived', desc: 'AI & Data Science Lab (Room 304) is right in front of you.', icon: 'check_circle', floor: 'Third Floor', dist: '0 m', time: 'Arrived', transition: false, arrived: true, x: 630, y: 142 }
+      ];
+
+      var idx = 0;
+      var stepCounter = document.getElementById('step-counter');
+      var stepFloor = document.getElementById('step-floor-pill');
+      var stepIcon = document.getElementById('step-icon');
+      var stepTitle = document.getElementById('step-title');
+      var stepDesc = document.getElementById('step-desc');
+      var distEl = document.getElementById('metric-distance');
+      var timeEl = document.getElementById('metric-time');
+      var transBanner = document.getElementById('floor-transition-banner');
+      var arrivalCard = document.getElementById('arrival-card');
+      var nextCard = document.getElementById('next-instruction-card');
+      var prevBtn = document.getElementById('prev-step-btn');
+      var nextBtn = document.getElementById('next-step-btn');
+      var startBtn = document.getElementById('start-nav-btn');
+      var startLabel = document.getElementById('start-nav-label');
+      var marker = document.getElementById('active-pos-marker');
+      var rows = document.querySelectorAll('.step-row');
+
+      function render() {
+        var s = steps[idx];
+        stepCounter.textContent = 'STEP ' + (idx + 1) + ' OF ' + steps.length;
+        stepFloor.textContent = s.floor;
+        stepIcon.textContent = s.icon;
+        stepTitle.textContent = s.title;
+        stepDesc.textContent = s.desc;
+        distEl.textContent = s.dist;
+        timeEl.textContent = s.time;
+        transBanner.hidden = !s.transition;
+        arrivalCard.hidden = !s.arrived;
+        nextCard.hidden = s.arrived;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === steps.length - 1;
+        marker.setAttribute('transform', 'translate(' + s.x + ', ' + s.y + ')');
+
+        rows.forEach(function (r, i) {
+          r.className = i === idx
+            ? 'step-row px-3 py-2.5 flex items-center justify-between bg-light-secondary-container/40 cursor-pointer'
+            : 'step-row px-3 py-2.5 flex items-center justify-between cursor-pointer hover:bg-light-surface-container-low';
+        });
+      }
+
+      startBtn.addEventListener('click', function () {
+        idx = 0;
+        startLabel.textContent = 'Navigation Active — Step 1';
+        render();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (idx < steps.length - 1) {
+          idx++;
+          render();
+        }
+      });
+
+      prevBtn.addEventListener('click', function () {
+        if (idx > 0) {
+          idx--;
+          render();
+        }
+      });
+
+      rows.forEach(function (r) {
+        r.addEventListener('click', function () {
+          idx = parseInt(r.getAttribute('data-step'), 10);
+          render();
+        });
+      });
+
+      var destMeta = {
+        rm304: { label: 'AI & Data Science Lab (Room 304 • 3rd Floor)', sub: 'Third Floor • Engineering & Labs Wing', svg: 'Destination: Room 304 (3rd Floor)', dist: '185 m', time: '3 min' },
+        lib101: { label: 'Central Library (LIB-101 • 1st Floor)', sub: 'First Floor • East Academic Wing', svg: 'Destination: Central Library (1st Floor)', dist: '160 m', time: '3 min' },
+        rm102: { label: 'Admissions Office (RM 102 • Ground Floor)', sub: 'Ground Floor • Main Academic Block', svg: 'Destination: Admissions Office (Ground)', dist: '95 m', time: '2 min' },
+        rm201: { label: 'Seminar Hall A (RM 201 • 2nd Floor)', sub: 'Second Floor • Main Academic Block', svg: 'Destination: Seminar Hall A (2nd Floor)', dist: '130 m', time: '2 min' },
+        rm401: { label: 'Computer Engineering Dept. (RM 401 • 4th Floor)', sub: 'Fourth Floor • Engineering & Labs Wing', svg: 'Destination: Comp Engg Dept (4th Floor)', dist: '210 m', time: '4 min' },
+        rm302: { label: 'Lecture Classroom 302 (RM 302 • 3rd Floor)', sub: 'Third Floor • Engineering & Labs Wing', svg: 'Destination: Classroom 302 (3rd Floor)', dist: '175 m', time: '3 min' },
+        va004: { label: 'Visual Arts Gallery (VA-004 • Ground Floor)', sub: 'Ground Floor • Visual Arts Wing', svg: 'Destination: Visual Arts Gallery (Ground)', dist: '140 m', time: '2 min' },
+        fac02: { label: 'Campus Canteen (FAC-02 • Ground Floor)', sub: 'Ground Floor • Courtyard South-East', svg: 'Destination: Campus Canteen (Ground)', dist: '110 m', time: '2 min' },
+        ws01: { label: 'Central Engineering Workshop (WS-01 • Ground Floor)', sub: 'Ground Floor • West Wing', svg: 'Destination: Engg Workshop (Ground)', dist: '145 m', time: '2 min' }
+      };
+      var destSelect = document.getElementById('dest-select');
+      var destWingSub = document.getElementById('dest-wing-subtitle');
+      var svgDestLabel = document.getElementById('svg-dest-label');
+
+      function applyDest(val) {
+        var meta = destMeta[val];
+        if (!meta || !destSelect) return;
+        if (!destSelect.querySelector('option[value="' + val + '"]')) {
+          var opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = meta.label;
+          destSelect.appendChild(opt);
+        }
+        destSelect.value = val;
+        destWingSub.textContent = meta.sub;
+        svgDestLabel.textContent = meta.svg;
+        steps[0].dist = meta.dist;
+        steps[0].time = meta.time;
+        idx = 0;
+        render();
+      }
+
+      if (destSelect) {
+        destSelect.addEventListener('change', function () { applyDest(destSelect.value); });
+      }
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var d = params.get('dest');
+        if (d && destMeta[d]) applyDest(d);
+      } catch (e) {}
+
+      var scale = 1;
+      var svgEl = document.getElementById('nav-route-svg');
+      document.getElementById('nav-zoom-in').addEventListener('click', function () {
+        scale = Math.min(1.5, scale + 0.15);
+        svgEl.style.transform = 'scale(' + scale + ')';
+      });
+      document.getElementById('nav-zoom-out').addEventListener('click', function () {
+        scale = Math.max(0.85, scale - 0.15);
+        svgEl.style.transform = 'scale(' + scale + ')';
+      });
+      document.getElementById('nav-recenter').addEventListener('click', function () {
+        scale = 1;
+        svgEl.style.transform = 'scale(1)';
+      });
+
+      document.querySelectorAll('.nav-floor-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.nav-floor-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'nav-floor-btn px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-navy-brand font-body text-label-md';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'nav-floor-btn px-3 py-1 rounded-sm bg-navy-brand text-on-navy-brand font-body text-label-md';
+          var f = btn.getAttribute('data-map-floor');
+          if (f === 'ground') { idx = 0; render(); }
+          else if (f === 'third') { idx = 3; render(); }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

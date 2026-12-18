@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-brand: #0B1D46;
+  --color-electric-blue: #2563EB;
+  --color-route-cyan: #0284C7;
+  --color-campus-bg: #F7F9FB;
+  --color-surface-low: #F2F4F6;
+  --color-surface-container: #ECEEF0;
+  --color-outline-variant: #C5C6D0;
+  --color-on-surface: #191C1E;
+  --color-on-surface-variant: #45464F;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Ubuntu", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: "Ubuntu", sans-serif;
+    background-color: #F7F9FB;
+    color: #191C1E;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .font-mono-code {
+    font-family: "Space Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

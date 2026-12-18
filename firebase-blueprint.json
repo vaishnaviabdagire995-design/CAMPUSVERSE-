@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "AdminAllowlist": {
+      "title": "AdminAllowlist",
+      "description": "Authorized administrator email allowlist for CAMPUSVERSE RBAC.",
+      "type": "object",
+      "properties": {
+        "emails": {
+          "type": "array",
+          "description": "List of verified administrator email addresses (max 50)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": ["emails", "updatedAt", "updatedBy"]
+    },
+    "CampusRoom": {
+      "title": "CampusRoom",
+      "description": "Room metadata override or addition mapped to the AICTE floor plan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomNumber": { "type": "string", "maxLength": 32 },
+        "name": { "type": "string", "maxLength": 120 },
+        "floor": { "type": "number" },
+        "wing": { "type": "string", "enum": ["A", "B", "Central"] },
+        "category": { "type": "string", "enum": ["classroom", "lab", "office", "library", "amenity", "hall", "studio", "utility"] },
+        "department": { "type": "string", "maxLength": 100 },
+        "areaSqm": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "timings": { "type": "string", "maxLength": 80 },
+        "isAccessible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "roomNumber", "name", "floor", "wing", "category", "updatedAt", "updatedBy"]
+    },
+    "QrCheckpoint": {
+      "title": "QrCheckpoint",
+      "description": "Physical QR wayfinding checkpoint linked to a walkable graph node.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 64 },
+        "label": { "type": "string", "maxLength": 120 },
+        "floor": { "type": "number" },
+        "wing": { "type": "string", "enum": ["A", "B", "Central", "Outdoor"] },
+        "nodeId": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "code", "label", "floor", "wing", "nodeId", "active", "updatedAt", "updatedBy"]
+    },
+    "CampusLocation": {
+      "title": "CampusLocation",
+      "description": "Key campus landmark or featured destination for dashboard and campus map.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 32 },
+        "category": { "type": "string", "maxLength": 60 },
+        "floor": { "type": "number" },
+        "description": { "type": "string", "maxLength": 400 },
+        "targetRoomId": { "type": "string", "maxLength": 64 },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name", "code", "category", "floor", "targetRoomId", "featured", "updatedAt", "updatedBy"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Campus notice, event, exam alert, or digital signage broadcast item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["announcement", "event", "department", "exam", "emergency", "info"] },
+        "priority": { "type": "string", "enum": ["normal", "high", "urgent"] },
+        "locationLabel": { "type": "string", "maxLength": 120 },
+        "targetRoomId": { "type": "string", "maxLength": 64 },
+        "showOnSignage": { "type": "boolean" },
+        "isSample": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "eventDate": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "body", "category", "priority", "showOnSignage", "active", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/adminConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AdminAllowlist" },
+      "description": "Admin email allowlist document (allowlist). Strictly restricted to verified admins."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/CampusRoom" },
+      "description": "Publicly readable room overrides and additions; admin-only writes."
+    },
+    "/checkpoints/{checkpointId}": {
+      "schema": { "$ref": "#/entities/QrCheckpoint" },
+      "description": "Publicly readable QR checkpoints; admin-only writes."
+    },
+    "/locations/{locationId}": {
+      "schema": { "$ref": "#/entities/CampusLocation" },
+      "description": "Publicly readable featured campus landmarks; admin-only writes."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Publicly readable campus notices and digital signage updates; admin-only writes."
+    }
+  }
+}
